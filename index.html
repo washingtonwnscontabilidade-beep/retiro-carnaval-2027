@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MINISTÉRIO CASA — Inscrição Retiro de Carnaval 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(24,24,27,0.95) 0%, rgba(15,15,18,0.98) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .input-field {
+      background-color: #18181b;
+      border: 1px solid #27272a;
+      color: #fafafa;
+      transition: all 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+    }
+    .pay-option.active {
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.10);
+      box-shadow: 0 0 0 1px #f59e0b;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- Hero / Cabeçalho -->
+  <header class="relative overflow-hidden border-b border-zinc-800/80 bg-black">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(245,158,11,0.16),_transparent_60%)]"></div>
+    <div class="relative mx-auto max-w-3xl px-4 py-10 text-center sm:px-6 sm:py-14">
+      <div class="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full border border-zinc-700 bg-black shadow-2xl shadow-amber-500/10">
+        <svg viewBox="0 0 100 100" class="h-16 w-16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Ministério Casa">
+          <path d="M50 14L14 80H34L50 48L66 80H86L50 14Z" fill="#FFFFFF"/>
+          <path d="M50 56C47 62 43 66 43 72C43 76.4 46.1 80 50 80C53.9 80 57 76.4 57 72C57 66 53 62 50 56ZM50 76.5C48.1 76.5 46.5 74.9 46.5 73C46.5 70.6 48.2 68.7 50 65.8C51.8 68.7 53.5 70.6 53.5 73C53.5 74.9 51.9 76.5 50 76.5Z" fill="#F59E0B"/>
+        </svg>
+      </div>
+
+      <p class="mb-2 text-xs font-semibold uppercase tracking-[0.28em] text-amber-400">Ministério Casa</p>
+      <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        Retiro de Carnaval 2027
+      </h1>
+      <p class="mt-3 text-sm text-zinc-300 sm:text-base">
+        Sábado a terça &bull; <strong class="text-white">06 a 09 de fevereiro de 2027</strong>
+      </p>
+      <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-5 py-2 text-sm font-semibold text-amber-300">
+        <span>Investimento:</span>
+        <span class="text-base text-white">R$ 207,00</span>
+        <span class="text-xs font-normal text-amber-200/80">por pessoa</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Formulário Principal -->
+  <main class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+    <form id="inscricaoForm" class="space-y-6">
+
+      <!-- Seção 1: Dados Pessoais -->
+      <section class="glass-card rounded-2xl p-5 sm:p-7">
+        <h2 class="mb-5 flex items-center gap-2.5 text-lg font-bold text-white">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-xs font-bold text-amber-400">1</span>
+          Dados Pessoais
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="nome" class="mb-1.5 block text-sm font-medium text-zinc-300">Nome completo *</label>
+            <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="nascimento" class="mb-1.5 block text-sm font-medium text-zinc-300">Data de nascimento *</label>
+            <input type="date" id="nascimento" name="nascimento" required
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="idade" class="mb-1.5 block text-sm font-medium text-zinc-300">Idade *</label>
+            <input type="number" id="idade" name="idade" min="0" max="120" required placeholder="Ex.: 25"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="cpf" class="mb-1.5 block text-sm font-medium text-zinc-300">CPF *</label>
+            <input type="text" id="cpf" name="cpf" required maxlength="14" placeholder="000.000.000-00"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="rg" class="mb-1.5 block text-sm font-medium text-zinc-300">RG *</label>
+            <input type="text" id="rg" name="rg" required placeholder="Digite seu RG"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 2: Contato e Endereço -->
+      <section class="glass-card rounded-2xl p-5 sm:p-7">
+        <h2 class="mb-5 flex items-center gap-2.5 text-lg font-bold text-white">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-xs font-bold text-amber-400">2</span>
+          Contato e Endereço
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label for="telefone" class="mb-1.5 block text-sm font-medium text-zinc-300">Telefone / WhatsApp *</label>
+            <input type="tel" id="telefone" name="telefone" required maxlength="15" placeholder="(81) 90000-0000"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block text-sm font-medium text-zinc-300">E-mail *</label>
+            <input type="email" id="email" name="email" required placeholder="seuemail@exemplo.com"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="endereco" class="mb-1.5 block text-sm font-medium text-zinc-300">Endereço completo *</label>
+            <input type="text" id="endereco" name="endereco" required placeholder="Rua, número, complemento, bairro"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="cidade" class="mb-1.5 block text-sm font-medium text-zinc-300">Cidade / UF *</label>
+            <input type="text" id="cidade" name="cidade" required placeholder="Ex.: Caruaru / PE"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+          <div>
+            <label for="cep" class="mb-1.5 block text-sm font-medium text-zinc-300">CEP *</label>
+            <input type="text" id="cep" name="cep" required maxlength="9" placeholder="00000-000"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 3: Informações do Retiro e Saúde -->
+      <section class="glass-card rounded-2xl p-5 sm:p-7">
+        <h2 class="mb-5 flex items-center gap-2.5 text-lg font-bold text-white">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-xs font-bold text-amber-400">3</span>
+          Informações do Retiro e Saúde
+        </h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="sm:col-span-2">
+            <label for="igreja" class="mb-1.5 block text-sm font-medium text-zinc-300">Igreja / Congregação *</label>
+            <input type="text" id="igreja" name="igreja" required placeholder="Ex.: Ministério Casa - Sede"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <span class="mb-2 block text-sm font-medium text-zinc-300">Você é batizado(a)? *</span>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-amber-500/60 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-500/10 has-[:checked]:text-white">
+                <input type="radio" name="batizado" value="Sim" required class="accent-amber-500" />
+                Sim
+              </label>
+              <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-3 text-sm font-medium text-zinc-200 transition hover:border-amber-500/60 has-[:checked]:border-amber-500 has-[:checked]:bg-amber-500/10 has-[:checked]:text-white">
+                <input type="radio" name="batizado" value="Não" required class="accent-amber-500" />
+                Não
+              </label>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="emergencia" class="mb-1.5 block text-sm font-medium text-zinc-300">Contato de emergência (nome e telefone) *</label>
+            <input type="text" id="emergencia" name="emergencia" required placeholder="Ex.: Maria Silva - (81) 90000-0000"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="alergias" class="mb-1.5 block text-sm font-medium text-zinc-300">Alergias, medicamentos ou restrições alimentares</label>
+            <textarea id="alergias" name="alergias" rows="2" placeholder="Descreva se houver alguma restrição ou medicação de uso contínuo (opcional)"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm"></textarea>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="observacoes" class="mb-1.5 block text-sm font-medium text-zinc-300">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="2" placeholder="Alguma informação adicional que queira compartilhar (opcional)"
+              class="input-field w-full rounded-xl px-4 py-3 text-sm"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 4: Forma de Pagamento -->
+      <section class="glass-card rounded-2xl p-5 sm:p-7">
+        <h2 class="mb-2 flex items-center gap-2.5 text-lg font-bold text-white">
+          <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-xs font-bold text-amber-400">4</span>
+          Forma de Pagamento *
+        </h2>
+        <p class="mb-5 text-xs text-zinc-400">Selecione uma opção abaixo para visualizar as instruções e o QR Code.</p>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <label class="pay-option flex cursor-pointer flex-col items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-center transition hover:border-amber-500/60">
+            <input type="radio" name="pagamento" value="Pix" required class="sr-only" />
+            <span class="text-base font-bold text-white">Pix</span>
+            <span class="mt-1 text-xs text-amber-400">R$ 207,00 à vista</span>
+          </label>
+          <label class="pay-option flex cursor-pointer flex-col items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-center transition hover:border-amber-500/60">
+            <input type="radio" name="pagamento" value="Dinheiro" required class="sr-only" />
+            <span class="text-base font-bold text-white">Dinheiro</span>
+            <span class="mt-1 text-xs text-zinc-400">Espécie aos obreiros</span>
+          </label>
+          <label class="pay-option flex cursor-pointer flex-col items-center justify-center rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-center transition hover:border-amber-500/60">
+            <input type="radio" name="pagamento" value="Parcelado" required class="sr-only" />
+            <span class="text-base font-bold text-white">Parcelado</span>
+            <span class="mt-1 text-xs text-amber-400">3x de R$ 69,00 (Pix)</span>
+          </label>
+        </div>
+
+        <!-- Painel Pix À Vista -->
+        <div id="panel-pix" class="mt-5 hidden rounded-xl border border-amber-500/30 bg-zinc-950/90 p-5 text-center">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-amber-400">Pagamento via Pix — R$ 207,00</h3>
+          <p class="mt-1 text-xs text-zinc-400">Chave Pix (Celular): <strong class="text-white">81991974247</strong></p>
+          <div id="qr-pix-total" class="mx-auto my-4 inline-block rounded-xl bg-white p-3"></div>
+          <div class="mx-auto max-w-md">
+            <button type="button" onclick="copiarTexto(window.pixTotalCode, this)"
+              class="w-full rounded-xl bg-amber-500 px-4 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400">
+              Copiar Código Pix Copia e Cola
+            </button>
+          </div>
+        </div>
+
+        <!-- Painel Dinheiro -->
+        <div id="panel-dinheiro" class="mt-5 hidden rounded-xl border border-amber-500/30 bg-amber-500/10 p-5">
+          <div class="flex items-start gap-3">
+            <span class="text-xl">💵</span>
+            <div>
+              <h3 class="text-sm font-bold text-amber-300">Pagamento em Espécie</h3>
+              <p class="mt-1 text-sm text-zinc-200">
+                O pagamento em espécie no valor de <strong>R$ 207,00</strong> deve ser pago até <strong>10/01/2026</strong> aos obreiros.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Parcelado -->
+        <div id="panel-parcelado" class="mt-5 hidden space-y-4">
+          <p class="text-center text-xs text-zinc-400">
+            Chave Pix para todas as parcelas: <strong class="text-white">81991974247</strong>
+          </p>
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div class="rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">1ª Parcela</span>
+              <p class="mt-1 text-lg font-extrabold text-white">R$ 69,00</p>
+              <p class="text-xs text-zinc-400">Vencimento: <strong class="text-zinc-200">08/01/2027</strong></p>
+              <div id="qr-parcela-1" class="mx-auto my-3 inline-block rounded-lg bg-white p-2"></div>
+              <button type="button" onclick="copiarTexto(window.pixParcela1Code, this)"
+                class="w-full rounded-lg bg-zinc-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-amber-500 hover:text-black">
+                Copiar Pix
+              </button>
+            </div>
+            <div class="rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">2ª Parcela</span>
+              <p class="mt-1 text-lg font-extrabold text-white">R$ 69,00</p>
+              <p class="text-xs text-zinc-400">Vencimento: <strong class="text-zinc-200">15/01/2027</strong></p>
+              <div id="qr-parcela-2" class="mx-auto my-3 inline-block rounded-lg bg-white p-2"></div>
+              <button type="button" onclick="copiarTexto(window.pixParcela2Code, this)"
+                class="w-full rounded-lg bg-zinc-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-amber-500 hover:text-black">
+                Copiar Pix
+              </button>
+            </div>
+            <div class="rounded-xl border border-zinc-800 bg-zinc-950/90 p-4 text-center">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-400">3ª Parcela</span>
+              <p class="mt-1 text-lg font-extrabold text-white">R$ 69,00</p>
+              <p class="text-xs text-zinc-400">Vencimento: <strong class="text-zinc-200">22/01/2027</strong></p>
+              <div id="qr-parcela-3" class="mx-auto my-3 inline-block rounded-lg bg-white p-2"></div>
+              <button type="button" onclick="copiarTexto(window.pixParcela3Code, this)"
+                class="w-full rounded-lg bg-zinc-800 px-3 py-2 text-xs font-semibold text-white transition hover:bg-amber-500 hover:text-black">
+                Copiar Pix
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 5: Confirmação e Assinatura -->
+      <section class="glass-card rounded-2xl p-5 sm:p-7">
+        <label class="flex cursor-pointer items-start gap-3">
+          <input type="checkbox" id="confirmacao" required class="mt-1 h-4 w-4 rounded accent-amber-500" />
+          <span class="text-sm text-zinc-300">
+            Declaro que as informações acima são verdadeiras e confirmo minha inscrição no <strong>Retiro de Carnaval 2027</strong> do Ministério Casa. *
+          </span>
+        </label>
+        <div class="mt-4 max-w-xs">
+          <label for="dataInscricao" class="mb-1.5 block text-sm font-medium text-zinc-300">Data *</label>
+          <input type="date" id="dataInscricao" name="dataInscricao" required
+            class="input-field w-full rounded-xl px-4 py-2.5 text-sm" />
+        </div>
+      </section>
+
+      <!-- Botão Enviar -->
+      <button type="submit" id="btnEnviar"
+        class="w-full rounded-2xl bg-amber-500 px-6 py-4 text-base font-extrabold text-black shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60">
+        Confirmar Inscrição
+      </button>
+    </form>
+
+    <footer class="mt-10 text-center text-xs text-zinc-500">
+      Ministério Casa &bull; Retiro de Carnaval 2027 &bull; 06 a 09 de fevereiro de 2027
+    </footer>
+  </main>
+
+  <!-- Modal de Comprovante -->
+  <div id="modalComprovante" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-zinc-700 bg-zinc-900 p-5 sm:p-6">
+      <div class="mb-4 flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-white">Inscrição Confirmada!</h2>
+          <p id="statusPlanilha" class="mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-400">
+            ✓ Inscrição registrada na planilha
+          </p>
+        </div>
+        <button type="button" onclick="fecharModal()" class="rounded-lg p-2 text-zinc-400 hover:bg-zinc-800 hover:text-white">✕</button>
+      </div>
+
+      <!-- Comprovante dedicado em fundo branco para PDF e Impressão -->
+      <div id="comprovante-pdf" class="rounded-xl bg-white p-6 text-zinc-900" style="background-color:#ffffff;color:#18181b;">
+        <div class="mb-4 flex items-center justify-between border-b-2 border-zinc-900 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="flex h-12 w-12 items-center justify-center rounded-full bg-black">
+              <svg viewBox="0 0 100 100" class="h-8 w-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 14L14 80H34L50 48L66 80H86L50 14Z" fill="#FFFFFF"/>
+                <path d="M50 56C47 62 43 66 43 72C43 76.4 46.1 80 50 80C53.9 80 57 76.4 57 72C57 66 53 62 50 56Z" fill="#F59E0B"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-amber-600">Ministério Casa</p>
+              <h3 class="text-base font-extrabold leading-tight text-zinc-900">Comprovante de Inscrição</h3>
+              <p class="text-xs text-zinc-600">Retiro de Carnaval 2027 &bull; 06 a 09/02/2027</p>
+            </div>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] uppercase text-zinc-500">Investimento</p>
+            <p class="text-base font-extrabold text-zinc-900">R$ 207,00</p>
+          </div>
+        </div>
+
+        <div id="comprovante-conteudo" class="space-y-1.5 text-xs leading-relaxed text-zinc-800"></div>
+
+        <div id="comprovante-pagamento-extra" class="mt-4 rounded-lg border border-zinc-300 bg-zinc-50 p-3 text-xs text-zinc-800"></div>
+
+        <div class="mt-6 flex items-end justify-between border-t border-zinc-200 pt-3 text-[10px] text-zinc-500">
+          <span>Ministério Casa &bull; Ficha Digital</span>
+          <span id="comprovante-data-emissao"></span>
+        </div>
+      </div>
+
+      <!-- Botões de Ação -->
+      <div class="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+        <button type="button" onclick="copiarResumoWhatsApp(this)"
+          class="rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-emerald-500">
+          Copiar p/ WhatsApp
+        </button>
+        <button type="button" id="btnSalvarPDF" onclick="salvarPDF(this)"
+          class="rounded-xl bg-amber-500 px-4 py-3 text-sm font-bold text-black transition hover:bg-amber-400">
+          Salvar em PDF
+        </button>
+        <button type="button" onclick="imprimirComprovante()"
+          class="rounded-xl bg-zinc-700 px-4 py-3 text-sm font-bold text-white transition hover:bg-zinc-600">
+          Imprimir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ===== Configuração Google Sheets (Apps Script) =====
+    // URL principal enviada anteriormente (pode ser alterada se criar nova implantação)
+    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbzdJc7oYS4e1pj5lQrG49X6rn24aO-5QhfT0IqmZWXalKwNqjFcwZk9iR_EohFtbt-D/exec';
+
+    // ===== Gerador de Payload Pix (EMVCo BR Code + CRC16) =====
+    const PIX_KEY = '+5581991974247';
+    const MERCHANT_NAME = 'MINISTERIO CASA';
+    const MERCHANT_CITY = 'CARUARU';
+
+    function emvField(id, value) {
+      const len = String(value.length).padStart(2, '0');
+      return id + len + value;
+    }
+
+    function crc16(payload) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < payload.length; i++) {
+        crc ^= payload.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+          crc &= 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function gerarPayloadPix(valor, txid) {
+      const merchantAccount = emvField('00', 'br.gov.bcb.pix') + emvField('01', PIX_KEY);
+      const amountStr = Number(valor).toFixed(2);
+      const additional = emvField('05', txid || '***');
+      let payload =
+        emvField('00', '01') +
+        emvField('26', merchantAccount) +
+        emvField('52', '0000') +
+        emvField('53', '986') +
+        emvField('54', amountStr) +
+        emvField('58', 'BR') +
+        emvField('59', MERCHANT_NAME.slice(0, 25)) +
+        emvField('60', MERCHANT_CITY.slice(0, 15)) +
+        emvField('62', additional) +
+        '6304';
+      return payload + crc16(payload);
+    }
+
+    window.pixTotalCode = gerarPayloadPix(207.00, 'RETIRO2027');
+    window.pixParcela1Code = gerarPayloadPix(69.00, 'RETIRO2027P1');
+    window.pixParcela2Code = gerarPayloadPix(69.00, 'RETIRO2027P2');
+    window.pixParcela3Code = gerarPayloadPix(69.00, 'RETIRO2027P3');
+
+    function criarQRCode(elementId, text, size) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.innerHTML = '';
+      new QRCode(el, {
+        text: text,
+        width: size,
+        height: size,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function renderizarQRCodes() {
+      const qrs = [
+        { id: 'qr-pix-total', text: window.pixTotalCode, size: 170 },
+        { id: 'qr-parcela-1', text: window.pixParcela1Code, size: 130 },
+        { id: 'qr-parcela-2', text: window.pixParcela2Code, size: 130 },
+        { id: 'qr-parcela-3', text: window.pixParcela3Code, size: 130 }
+      ];
+      qrs.forEach(q => {
+        const el = document.getElementById(q.id);
+        if (el && el.innerHTML === '') {
+          criarQRCode(q.id, q.text, q.size);
+        }
+      });
+    }
+
+    // ===== Data padrão de hoje =====
+    document.getElementById('dataInscricao').value = new Date().toISOString().split('T')[0];
+
+    // ===== Máscaras automáticas =====
+    document.getElementById('cpf').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d)/, '$1.$2');
+      v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    document.getElementById('telefone').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+      }
+      e.target.value = v;
+    });
+
+    document.getElementById('cep').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '').slice(0, 8);
+      v = v.replace(/^(\d{5})(\d{1,3})$/, '$1-$2');
+      e.target.value = v;
+    });
+
+    // ===== Alternância de painéis de pagamento =====
+    document.querySelectorAll('input[name="pagamento"]').forEach(radio => {
+      radio.addEventListener('change', function () {
+        document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('active'));
+        this.closest('.pay-option').classList.add('active');
+
+        document.getElementById('panel-pix').classList.add('hidden');
+        document.getElementById('panel-dinheiro').classList.add('hidden');
+        document.getElementById('panel-parcelado').classList.add('hidden');
+
+        if (this.value === 'Pix') {
+          document.getElementById('panel-pix').classList.remove('hidden');
+        } else if (this.value === 'Dinheiro') {
+          document.getElementById('panel-dinheiro').classList.remove('hidden');
+        } else if (this.value === 'Parcelado') {
+          document.getElementById('panel-parcelado').classList.remove('hidden');
+        }
+        renderizarQRCodes();
+      });
+    });
+
+    function copiarTexto(texto, btn) {
+      navigator.clipboard.writeText(texto).then(() => {
+        const original = btn.innerText;
+        btn.innerText = '✓ Copiado!';
+        setTimeout(() => { btn.innerText = original; }, 2000);
+      });
+    }
+
+    // ===== Envio do Formulário =====
+    let ultimoResumoWhatsApp = '';
+
+    document.getElementById('inscricaoForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnEnviar');
+      btn.disabled = true;
+      btn.innerText = 'Enviando inscrição...';
+
+      const formData = {
+        nome: document.getElementById('nome').value.trim(),
+        nascimento: document.getElementById('nascimento').value,
+        idade: document.getElementById('idade').value.trim(),
+        cpf: document.getElementById('cpf').value.trim(),
+        rg: document.getElementById('rg').value.trim(),
+        telefone: document.getElementById('telefone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        endereco: document.getElementById('endereco').value.trim(),
+        cidade: document.getElementById('cidade').value.trim(),
+        cep: document.getElementById('cep').value.trim(),
+        igreja: document.getElementById('igreja').value.trim(),
+        batizado: (document.querySelector('input[name="batizado"]:checked') || {}).value || '',
+        emergencia: document.getElementById('emergencia').value.trim(),
+        alergias: document.getElementById('alergias').value.trim() || 'Nenhuma',
+        observacoes: document.getElementById('observacoes').value.trim() || 'Nenhuma',
+        pagamento: (document.querySelector('input[name="pagamento"]:checked') || {}).value || ''
+      };
+
+      // Envio compatível com Google Apps Script (text/plain evita bloqueio CORS/preflight)
+      const statusBadge = document.getElementById('statusPlanilha');
+      try {
+        await fetch(GOOGLE_SHEETS_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(formData)
+        });
+        statusBadge.className = 'mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-400';
+        statusBadge.innerText = '✓ Inscrição enviada para a planilha';
+      } catch (err) {
+        statusBadge.className = 'mt-0.5 inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-xs font-medium text-amber-300';
+        statusBadge.innerText = '⚠ Comprovante gerado (verifique sua conexão)';
+      } finally {
+        btn.disabled = false;
+        btn.innerText = 'Confirmar Inscrição';
+      }
+
+      // Preenche o comprovante
+      const conteudo = document.getElementById('comprovante-conteudo');
+      conteudo.innerHTML = `
+        <p><strong>Nome:</strong> ${formData.nome}</p>
+        <p><strong>Data de nascimento:</strong> ${formData.nascimento} &nbsp;|&nbsp; <strong>Idade:</strong> ${formData.idade} anos</p>
+        <p><strong>CPF:</strong> ${formData.cpf} &nbsp;|&nbsp; <strong>RG:</strong> ${formData.rg}</p>
+        <p><strong>Telefone / WhatsApp:</strong> ${formData.telefone}</p>
+        <p><strong>E-mail:</strong> ${formData.email}</p>
+        <p><strong>Endereço:</strong> ${formData.endereco}, ${formData.cidade} — CEP ${formData.cep}</p>
+        <p><strong>Igreja / Congregação:</strong> ${formData.igreja}</p>
+        <p><strong>Batizado(a):</strong> ${formData.batizado}</p>
+        <p><strong>Contato de emergência:</strong> ${formData.emergencia}</p>
+        <p><strong>Alergias / Restrições:</strong> ${formData.alergias}</p>
+        <p><strong>Observações:</strong> ${formData.observacoes}</p>
+        <p><strong>Forma de pagamento:</strong> ${formData.pagamento}</p>
+      `;
+
+      const extra = document.getElementById('comprovante-pagamento-extra');
+      if (formData.pagamento === 'Pix') {
+        extra.innerHTML = `
+          <p class="font-bold">Instruções — Pix à vista (R$ 207,00)</p>
+          <p class="mt-1">Chave Pix (Celular): <strong>81991974247</strong></p>
+          <div class="mt-3 flex flex-col sm:flex-row items-center gap-3">
+            <div id="comp-qr-total" class="shrink-0 rounded border border-zinc-200 bg-white p-1.5"></div>
+            <div class="w-full min-w-0">
+              <p class="text-[10px] font-semibold text-zinc-600">Pix Copia e Cola:</p>
+              <p class="mt-0.5 break-all font-mono text-[8.5px] leading-tight text-zinc-700">${window.pixTotalCode}</p>
+            </div>
+          </div>
+        `;
+        setTimeout(() => criarQRCode('comp-qr-total', window.pixTotalCode, 96), 50);
+      } else if (formData.pagamento === 'Dinheiro') {
+        extra.innerHTML = `
+          <p class="font-bold">Instruções — Dinheiro (R$ 207,00)</p>
+          <p class="mt-1">O pagamento em espécie deve ser pago até <strong>10/01/2026</strong> aos obreiros.</p>
+        `;
+      } else {
+        extra.innerHTML = `
+          <p class="font-bold">Instruções — Parcelado via Pix (3x de R$ 69,00)</p>
+          <p class="mt-1">Chave Pix (Celular): <strong>81991974247</strong></p>
+          <div class="mt-3 grid grid-cols-1 gap-3">
+            <div class="flex items-center gap-3 rounded border border-zinc-200 bg-white p-2">
+              <div id="comp-qr-p1" class="shrink-0"></div>
+              <div class="min-w-0">
+                <p class="font-bold">1ª Parcela: R$ 69,00 — até 08/01/2027</p>
+                <p class="mt-0.5 break-all font-mono text-[8px] leading-tight text-zinc-600">${window.pixParcela1Code}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded border border-zinc-200 bg-white p-2">
+              <div id="comp-qr-p2" class="shrink-0"></div>
+              <div class="min-w-0">
+                <p class="font-bold">2ª Parcela: R$ 69,00 — até 15/01/2027</p>
+                <p class="mt-0.5 break-all font-mono text-[8px] leading-tight text-zinc-600">${window.pixParcela2Code}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 rounded border border-zinc-200 bg-white p-2">
+              <div id="comp-qr-p3" class="shrink-0"></div>
+              <div class="min-w-0">
+                <p class="font-bold">3ª Parcela: R$ 69,00 — até 22/01/2027</p>
+                <p class="mt-0.5 break-all font-mono text-[8px] leading-tight text-zinc-600">${window.pixParcela3Code}</p>
+              </div>
+            </div>
+          </div>
+        `;
+        setTimeout(() => {
+          criarQRCode('comp-qr-p1', window.pixParcela1Code, 72);
+          criarQRCode('comp-qr-p2', window.pixParcela2Code, 72);
+          criarQRCode('comp-qr-p3', window.pixParcela3Code, 72);
+        }, 50);
+      }
+
+      document.getElementById('comprovante-data-emissao').innerText = 'Emitido em: ' + new Date().toLocaleDateString('pt-BR');
+
+      let detalhesPagamentoWA = '';
+      if (formData.pagamento === 'Pix') {
+        detalhesPagamentoWA =
+          `\n*Chave Pix:* 81991974247\n` +
+          `*Pix Copia e Cola (R$ 207,00):*\n${window.pixTotalCode}`;
+      } else if (formData.pagamento === 'Dinheiro') {
+        detalhesPagamentoWA = `\n_(Pagamento em espécie até 10/01/2026 aos obreiros)_`;
+      } else if (formData.pagamento === 'Parcelado') {
+        detalhesPagamentoWA =
+          `\n*Parcelamento via Pix (Chave: 81991974247):*\n` +
+          `1ª Parcela (R$ 69,00 até 08/01/2027): ${window.pixParcela1Code}\n\n` +
+          `2ª Parcela (R$ 69,00 até 15/01/2027): ${window.pixParcela2Code}\n\n` +
+          `3ª Parcela (R$ 69,00 até 22/01/2027): ${window.pixParcela3Code}`;
+      }
+
+      ultimoResumoWhatsApp =
+        `*INSCRIÇÃO — RETIRO DE CARNAVAL 2027*\n` +
+        `*Ministério Casa* (06 a 09/02/2027)\n\n` +
+        `*Nome:* ${formData.nome}\n` +
+        `*Nascimento:* ${formData.nascimento} (${formData.idade} anos)\n` +
+        `*CPF:* ${formData.cpf} | *RG:* ${formData.rg}\n` +
+        `*WhatsApp:* ${formData.telefone}\n` +
+        `*E-mail:* ${formData.email}\n` +
+        `*Endereço:* ${formData.endereco}, ${formData.cidade} - CEP ${formData.cep}\n` +
+        `*Igreja:* ${formData.igreja}\n` +
+        `*Batizado(a):* ${formData.batizado}\n` +
+        `*Emergência:* ${formData.emergencia}\n` +
+        `*Alergias/Restrições:* ${formData.alergias}\n` +
+        `*Observações:* ${formData.observacoes}\n` +
+        `*Forma de pagamento:* ${formData.pagamento}\n` +
+        `*Valor:* R$ 207,00` +
+        detalhesPagamentoWA;
+
+      const modal = document.getElementById('modalComprovante');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function fecharModal() {
+      const modal = document.getElementById('modalComprovante');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copiarResumoWhatsApp(btn) {
+      copiarTexto(ultimoResumoWhatsApp, btn);
+    }
+
+    // ===== Gerar PDF sem página em branco =====
+    async function salvarPDF(btn) {
+      const el = document.getElementById('comprovante-pdf');
+      const originalText = btn ? btn.innerText : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Gerando PDF...';
+      }
+
+      // Clona o comprovante em um container fora do scroll do modal para evitar captura em branco
+      const wrapper = document.createElement('div');
+      wrapper.style.position = 'fixed';
+      wrapper.style.left = '-9999px';
+      wrapper.style.top = '0';
+      wrapper.style.width = '794px';
+      wrapper.style.background = '#ffffff';
+      wrapper.style.padding = '24px';
+
+      const clone = el.cloneNode(true);
+      // Copia o conteúdo dos <canvas> (QR Codes) para o clone
+      const origCanvases = el.querySelectorAll('canvas');
+      const cloneCanvases = clone.querySelectorAll('canvas');
+      origCanvases.forEach((canvas, idx) => {
+        if (cloneCanvases[idx]) {
+          const img = document.createElement('img');
+          img.src = canvas.toDataURL('image/png');
+          img.style.width = canvas.style.width || canvas.width + 'px';
+          img.style.height = canvas.style.height || canvas.height + 'px';
+          cloneCanvases[idx].parentNode.replaceChild(img, cloneCanvases[idx]);
+        }
+      });
+
+      wrapper.appendChild(clone);
+      document.body.appendChild(wrapper);
+
+      const opt = {
+        margin: [6, 6, 6, 6],
+        filename: 'comprovante-retiro-carnaval-2027.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          scrollY: 0,
+          scrollX: 0
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      try {
+        await html2pdf().set(opt).from(clone).save();
+      } catch (err) {
+        imprimirComprovante();
+      } finally {
+        document.body.removeChild(wrapper);
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = originalText;
+        }
+      }
+    }
+
+    // ===== Imprimir com QR Codes =====
+    function imprimirComprovante() {
+      const el = document.getElementById('comprovante-pdf');
+      const clone = el.cloneNode(true);
+      const origCanvases = el.querySelectorAll('canvas');
+      const cloneCanvases = clone.querySelectorAll('canvas');
+      origCanvases.forEach((canvas, idx) => {
+        if (cloneCanvases[idx]) {
+          const img = document.createElement('img');
+          img.src = canvas.toDataURL('image/png');
+          img.style.width = canvas.style.width || canvas.width + 'px';
+          img.style.height = canvas.style.height || canvas.height + 'px';
+          cloneCanvases[idx].parentNode.replaceChild(img, cloneCanvases[idx]);
+        }
+      });
+
+      const iframe = document.createElement('iframe');
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      document.body.appendChild(iframe);
+
+      const doc = iframe.contentWindow.document;
+      doc.open();
+      doc.write(`
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+          <meta charset="UTF-8" />
+          <title>Comprovante — Retiro de Carnaval 2027</title>
+          <script src="https://cdn.tailwindcss.com"><\/script>
+          <style>
+            @media print {
+              body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            }
+          </style>
+        </head>
+        <body class="bg-white p-6">
+          ${clone.outerHTML}
+          <script>
+            setTimeout(function() { window.print(); }, 500);
+          <\/script>
+        </body>
+        </html>
+      `);
+      doc.close();
+      setTimeout(() => document.body.removeChild(iframe), 5000);
+    }
+  </script>
+</body>
+</html>
